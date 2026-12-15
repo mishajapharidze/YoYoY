@@ -160,7 +160,7 @@ select,input[type=number],input[type=text]{background:#172533;color:#edf5ff;bord
 <header class="top">
  <div class="wrap">
   <div class="brand"><b>Y<i>o</i>Y<i>o</i>Y</b><span>Solana · Pool links</span></div>
-  <a class="btn sm" style="font-weight:700;background:#153932;border-color:#378878;color:#68efca" href="lab.html">HMF Lab · 48 pools →</a><div class="meta" id="meta"></div>
+  <a class="btn sm" style="font-weight:700;background:#153932;border-color:#378878;color:#68efca" href="lab.html">HMF Lab · 48 pools →</a><a class="btn sm" style="color:#58e8c5;font-weight:700" href="formation.html">Formation &amp; Stability →</a><div class="meta" id="meta"></div>
   <a class="btn sm" href="demo.html">Replay TENEO ↗</a><div class="spacer"></div><button class="btn sm" onclick="telegram3()">Telegram · Free</button>
   <div class="seg" role="group" aria-label="Plan">
     <button id="planFree" aria-pressed="true">Free</button>

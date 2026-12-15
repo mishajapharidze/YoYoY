@@ -1,5 +1,9 @@
 # YoYoY · Solana pool fingerprints
 
+[**Play Formation & Stability**](https://yoyoy.beta.ge/formation.html) · [Reproduce the timing check](formation/README.md)
+
+**Can a persistent triangle be fragile?** At 120 seconds all 145 frames show the triangle, but only 50 survive every single shared transaction removal. Switch to 30 seconds to see it form twice. Open `yoyoy33/formation.html` locally for an offline replay. This selected example uses archived GeckoTerminal trades and 69,696 timing alignments.
+
 [**Try HMF Lab · 48 pools**](https://yoyoy.beta.ge/lab.html) · [Watch the demo](https://youtu.be/ZgkZl61p4qM) · [Open the six-pool replay](https://yoyoy.beta.ge/demo.html) · [Live dashboard](https://yoyoy.beta.ge/) · [Telegram](https://t.me/YoYoY_HMF) · Long Tail / Analytics, Data & Media
 
 **How much data is enough?** In HMF Lab, move the wallet threshold from 50% to 90%. Five summary counts settle 34 of 48 cases at 50% and 45 at 90%. The remaining pools need more detail. The lab uses archived Solana snapshots. Request counts are estimates for this question only. [Reproduce the experiment offline](evidence/README.md).
