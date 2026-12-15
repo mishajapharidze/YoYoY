@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+**/config.json
+**/history.json
+**/sent.txt
+*.original
+*.lock
+*.log
+__pycache__/
+public_html/

@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YoYoY · Solana pool links</title>
+<meta name="description" content="Trace shared transactions and addresses across six Solana pools. Test how limited coverage changes the answer.">
+<link rel="icon" sizes="32x32" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAD9klEQVR4nLyXXWwUVRTH/3dmdnZ39qOz3dZSWtotSNOADUgxGI2tGhIjQU2MScODggRDfLExUfqCxvhA/AhiwpshJhqbyIsPBiIP+oANil/QEGltqWV3USmk20633e+dud5ZoAnsmd0lhf6STeaec+69/733zL1nFNyGrmtB6U3x8Cg42wyGB3Av4LgOxkfE09l00joCGMYtF7v14A6GnpW4dIwxrMZ9hHP8ZzFrXy45992SALev/hlZZqewgpiwdtgihIC6kBZQLgopzVhB7JXIsEK34g3Ku0W76uRc/PTHNsG/pQtaVwfUpnq4wnrJV0gYyE8nkBqbwuL5cSR/vlBtONhb7YXyCvMG679mYP2VgtXWJkTeeQ2BTZ2oheQfo4i+/xkK12ZR+U/x47aAqBDQ7hRU92QPOt7dD1nz4G4oLmZw+eBRJM/+iQoCYkwLhrlTQP2Ox0uTL4fJtz/F/PA5R7/k5FBbGtH21m4sl/aD+6DoAUe/4uRo2f+S47LPfv8LEqd+Qnp0qtTWNqxFw3O9CPX1lMW66vxo3vsCrnzyFTkWuQUukeHd3xwGk+WyDtNDJ/Hv0ePkYG0H9qDxxafL7GY6iwvPD8ASeXEn5BbofVvJyVMTMcfJbeKHv0Tu6kyZ3V7J4LZusg8pwCeWlGLm29OoiGkhcXIY9JgdpJ3MAW8n/VYu/n4R1VgYGSft2voIaSdXQAnRWZuJTaMauSt0jKspRNrJFVB8XjKYcccjY4misUja1QZaAH0OOE2kyKgGN03aIUu1CygmU/QYNRzHStBH2s35VO0CCrNJMtjdWr1Acq9ZRdoLMwZqFpC5FCeD/Zu7UI3gIxtIe3oiipoF2Pc6RXhnLyqmociRhp19pCs1OlW7AOP0OfBieTJpa1vQ+sYuqktJWNvgq1BXhct8Vr6A+R/pG1F2ubX3yjqIs9sTWQ3vujVlHfzd6+Fpb4aVzcNMZSAFvAhs3YjWgV0Ib99GTjJzYhhz4gKjcKwHVJFwG4cOQXKrWA52YTLaP1gq2ygc64H8P9cR//gLLJfYoWOOk9vILlV7XVTEfsqZmYgjPRmH3ttD3o6VsP/53weOiGpoxDmI45rs8ni3i5140CkmF72KuR9+g++hdVAbQ6gFuyi9NPARMuOxyoGMn2HeQPgDUSIPogpcBOlPbBFnQacoyyNCjF2W15V8hcScqAMSSI9dFmX5WMVC9LYxOT5kHo8ekVTpvJCjY0XhhpW3HpayWSPKOduLlYZbe+y5S5lVzGf+ktyeXxlnT4mVDuA+cvPjtD+7YJyw20upbeayk8W8+3OXm+VFMyc2PSDeDh/uBTc+z8+Ip6HMgvWymTOWkuR/AAAA//8dbh7QAAAABklEQVQDABFqU70/wdTEAAAAAElFTkSuQmCC"><link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBhMGUxMyIvPjxwYXRoIGZpbGw9IiMzZGQ2YjUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTE2IDRDOC44IDQgNSA4Ljg1IDUgMTZTOC44IDI4IDE2IDI4IDI3IDIzLjE1IDI3IDE2IDIzLjIgNCAxNiA0Wk0xNiA5QzE5LjcgOSAyMSAxMiAyMSAxNlMxOS43IDIzIDE2IDIzIDExIDIwIDExIDE2IDEyLjMgOSAxNiA5WiIvPjwvc3ZnPg==">
+<style>
+:root{
+  --bg:#0a0e13; --panel:#10161e; --panel2:#151d27; --line:#223040; --line2:#2c3c4f;
+  --tx:#e6edf3; --mut:#93a1b0; --dim:#66768a;
+  --ex:#3dd6b5;  /* exact */
+  --lb:#f2b84b;  /* lower bound */
+  --un:#8a97a6;  /* unknown */
+  --no:#5b6b7d;  /* exact zero */
+  --pro:#9d8cff; --bad:#ff6b6b;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 var(--sans)}
+a{color:#7cc4ff}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #7cc4ff;outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#000;padding:6px 10px;z-index:9}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1360px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:#0c1218;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-size:18px;letter-spacing:.5px}
+.brand span{color:var(--mut);font-size:12px}
+.meta{color:var(--mut);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}
+.meta .k{color:var(--dim)}
+.spacer{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{background:none;border:0;padding:6px 12px;cursor:pointer;color:var(--mut);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#1e2a38;color:var(--tx);box-shadow:inset 0 -2px 0 #7cc4ff}
+.seg button.pro[aria-pressed="true"]{box-shadow:inset 0 -2px 0 var(--pro)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line2);color:var(--mut);white-space:nowrap}
+.tag.sim{border-color:var(--pro);color:var(--pro)}
+.tag.free{border-color:#4a5a6c}
+.ctrl{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.ctrl label,.ctrl .lbl{color:var(--mut);font-size:12px;margin-right:6px}
+.ctrl input[type=range]{width:180px;vertical-align:middle;accent-color:#7cc4ff}
+.note{color:var(--dim);font-size:12px}
+main{padding:16px 0 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 10px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card h2 .r{margin-left:auto}
+.verdict{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.headline{font-size:22px;line-height:1.3;font-weight:600;margin:2px 0 8px}
+.sub{color:var(--mut);margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.tile .v{font:600 22px var(--mono)}
+.tile .l{font-size:11px;color:var(--mut)}
+.cbar{display:flex;height:22px;border-radius:5px;overflow:hidden;border:1px solid var(--line2);margin:10px 0 6px}
+.cbar div{display:flex;align-items:center;justify-content:center;font:600 11px var(--mono);color:#081016;min-width:0;overflow:hidden;white-space:nowrap}
+.cbar .ex{background:var(--ex)} .cbar .lb{background:repeating-linear-gradient(135deg,var(--lb) 0 6px,#d99b2b 6px 12px)} .cbar .un{background:repeating-linear-gradient(90deg,#4a5666 0 3px,#3a4553 3px 6px);color:var(--tx)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.legend i{font-style:normal;font-family:var(--mono);font-weight:700;margin-right:4px}
+.g-ex{color:var(--ex)} .g-lb{color:var(--lb)} .g-un{color:var(--un)} .g-no{color:var(--no)}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;margin-top:16px}
+svg text{font-family:var(--sans)}
+.edge{cursor:pointer}
+.edge:focus{outline:none}.edge:focus .hit{stroke:#7cc4ff;stroke-opacity:.35}
+.node{cursor:default}
+.tl-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:center;margin:4px 0}
+.tl-name{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-name small{display:block;color:var(--dim);font-size:11px}
+.tl-st{font-size:11.5px;color:var(--mut);grid-column:2;margin:-2px 0 6px}
+.side .lock{border:1px dashed var(--line2);border-radius:8px;padding:12px;margin-top:6px}
+.side ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}
+.btn{background:#1b2633;border:1px solid var(--line2);border-radius:7px;padding:7px 12px;cursor:pointer}
+.btn:hover{background:#223142}
+.btn.pri{background:#2a2350;border-color:var(--pro)}
+.btn.sm{padding:3px 8px;font-size:12px}
+table{border-collapse:collapse;width:100%}
+.mx th,.mx td{border:1px solid var(--line);text-align:center;padding:0}
+.mx th{font-size:12px;color:var(--mut);padding:6px 4px;font-weight:600;background:var(--panel2)}
+.mx td button{width:100%;min-height:38px;background:none;border:0;cursor:pointer;font:600 13px var(--mono)}
+.mx td button[aria-pressed="true"]{background:#1e2a38;box-shadow:inset 0 0 0 2px #7cc4ff}
+.mx td.diag{background:repeating-linear-gradient(45deg,#0e141b 0 4px,#111821 4px 8px)}
+.scroll{overflow-x:auto}
+.ev h3{margin:0 0 4px;font-size:16px}
+.ev .st{font-size:13px;margin:6px 0 10px;padding:8px 10px;border-radius:7px;background:var(--panel2);border-left:3px solid var(--line2)}
+.ev .st.ex{border-left-color:var(--ex)} .ev .st.lb{border-left-color:var(--lb)} .ev .st.un{border-left-color:var(--un)}
+.evl{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:7px}
+.evl table td,.evl table th{padding:5px 8px;border-bottom:1px solid var(--line);font-size:12px;text-align:left;vertical-align:top}
+.evl table th{position:sticky;top:0;background:var(--panel2);color:var(--mut);font-weight:600}
+.crumb{font-size:12px;color:var(--mut);margin-bottom:6px}
+.crumb button{background:none;border:0;color:#7cc4ff;cursor:pointer;padding:0}
+.mon .cond{display:grid;grid-template-columns:34px repeat(5,minmax(0,auto)) minmax(0,1fr) 30px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.mon select,.mon input[type=number],.mon input[type=text]{background:var(--panel2);border:1px solid var(--line2);border-radius:6px;padding:5px 6px;min-width:0}
+.mon input[type=number]{width:64px}
+.badge{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);padding:2px 8px;border-radius:99px;border:1px solid}
+.b-met{color:var(--ex);border-color:var(--ex)} .b-not{color:#c9d2dc;border-color:#5b6b7d} .b-unk{color:var(--lb);border-color:var(--lb)}
+.why{font-size:11.5px;color:var(--mut)}
+.tg{background:#17212b;border:1px solid #2b5278;border-radius:12px;padding:10px 12px;font-size:13px;max-width:420px}
+.tg .from{color:#6ab3f3;font-weight:600;font-size:12px}
+.saved li{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.defs dt{font-weight:600;margin-top:8px}.defs dd{margin:2px 0 0;color:var(--mut)}
+.defs{columns:2;column-gap:28px}.defs div{break-inside:avoid}
+details.methods summary{cursor:pointer;font-weight:600}
+.hidden{display:none!important}
+.pro-only{}
+body.free .pro-only{display:none!important}
+body.pro .free-only{display:none!important}
+.addr{font-family:var(--mono);font-size:12px}
+.copy{background:none;border:1px solid var(--line2);border-radius:5px;cursor:pointer;font-size:11px;padding:0 5px;color:var(--mut)}
+@media (max-width:1080px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+@media (max-width:640px){
+  header.top{position:static}
+  .wrap{padding:0 12px}
+  .verdict{grid-template-columns:1fr}
+  .headline{font-size:19px}
+  .meta{font-size:11px;gap:8px}
+  .ctrl{gap:10px}
+  .ctrl input[type=range]{width:140px}
+  .tl-row{grid-template-columns:78px minmax(0,1fr)}
+  .defs{columns:1}
+  .mon .cond{display:flex;flex-wrap:wrap}
+  .mon .cond select{flex:1 1 40%}
+  .mon .cond .res{flex-basis:100%}
+  .tile .v{font-size:19px}
+}
+:root{--ex:#68efca;--bg:#0b1016;--panel:#101721;--mut:#acbbcd;--dim:#8a9cb0;--line:#263342}
+.brand i,.big3,summary,.steps b{color:var(--ex);font-style:normal}
+.brand b{letter-spacing:-1px;font-size:25px}.headline{letter-spacing:-.6px;font-size:clamp(21px,2.1vw,32px);line-height:1.22}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}.big3{font:38px var(--mono)}.card{border-radius:13px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.steps div{background:var(--bg);padding:15px;border-radius:8px}.steps b,.steps span{display:block}.steps b{font:19px var(--mono);margin:8px 0}.steps span,small{color:var(--mut);font-size:12px}
+.proof{margin:12px 0;padding:10px;background:var(--bg)}summary{cursor:pointer}dialog{width:min(430px,95%);color:var(--tx);background:var(--panel);border:1px solid var(--line2);padding:23px;border-radius:14px}dialog::backdrop{background:#000a}
+#topics label{display:block;padding:9px 0}#topics input{accent-color:var(--ex)}#msg{white-space:pre-line;margin:14px 0}#lab3,.ev,#monh{scroll-margin-top:95px}
+@media(max-width:800px){.steps{grid-template-columns:1fr 1fr}.steps div{padding:9px}.steps b{font-size:15px}#graph text{font-size:16px}.ctrl{flex-wrap:wrap}.top{position:static}.meta{font-size:11px}}
+select,input[type=number],input[type=text]{background:#172533;color:#edf5ff;border:1px solid #415266;border-radius:5px;padding:4px}
+</style>
+<style>
+#lens{margin-bottom:14px;background:linear-gradient(115deg,#101d24,#10161e 56%);padding:18px}
+.bar4{display:flex;flex-wrap:wrap;gap:10px 19px;align-items:center;color:#aabccb;font-size:13px}
+.bar4 b{font-size:17px;color:#edf6ff}.bar4 small{font-size:13px}.bar4 a{margin-left:auto;color:#74e2cb}
+#rings{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0 10px}
+#rings button{background:#0b121b;border:1px solid #263442;border-radius:12px;min-width:0;color:#eff7ff;padding:10px 2px;font:600 14px var(--sans)}
+#rings button:hover,#rings button[aria-pressed=true]{background:#162933;border-color:#51dbbd}
+#rings svg{display:block;width:110px;max-width:100%;margin:0 auto 5px}
+#rings small{display:block;font:12px var(--mono);color:#afbecd;margin-top:4px}
+.key4{justify-content:center;gap:5px 16px}.key4 span:nth-child(2){color:#50debd}.key4 span:nth-child(3){color:#ffc269}.key4 span:nth-child(4){color:#c4a7ff}.key4 span:nth-child(5){color:#78bfff}
+#story4{margin:15px 0 8px;border-top:1px solid #30434c;padding:14px 0 5px}
+#story4 strong{font-size:clamp(17px,2vw,23px);line-height:1.35}
+#story4 .stats4{display:flex;flex-wrap:wrap;gap:9px 21px;color:#bed1dd;font:13px/1.5 var(--mono);margin-top:9px}
+#lens summary{color:#a5bdcb;font-size:13px;cursor:pointer}
+#lens p{color:#c0ced8;max-width:90ch;line-height:1.55}
+@media(max-width:760px){#rings{grid-template-columns:repeat(3,1fr)}#lens{padding:11px}.bar4 a{margin-left:0}#rings small{font-size:11px}.key4{justify-content:start}#rings button{font-size:12px}.bar4{gap:7px}}
+</style>
+</head>
+<body class="free">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><b>Y<i>o</i>Y<i>o</i>Y</b><span>Solana · Pool links</span></div>
+  <div class="meta" id="meta"></div>
+  <a class="btn sm" href="demo.html">Replay TENEO ↗</a><div class="spacer"></div><button class="btn sm" onclick="telegram3()">Telegram · Free</button>
+  <div class="seg" role="group" aria-label="Plan">
+    <button id="planFree" aria-pressed="true">Free</button>
+    <button id="planPro" class="pro" aria-pressed="false">Explore</button>
+  </div>
+ </div>
+</header>
+<div class="wrap">
+ <div class="ctrl" role="region" aria-label="Measurement controls">
+  <div><span class="lbl" id="wl">Window</span>
+   <span><select id="windowMain" aria-label="Measurement window"></select></span></div>
+  <div><label for="n">Rows per pool</label>
+   <span class="free-only num" id="nFree">300 <span class="tag free">max</span></span>
+   <span class="pro-only"><input id="n" type="range" min="30" max="300" step="30" value="300" aria-describedby="nnote"> <b class="num" id="nv">300</b></span>
+  </div>
+  <div class="pro-only"><span class="lbl" id="sl">Signal</span>
+   <span class="seg" role="group" aria-labelledby="sl"><button data-s="a" aria-pressed="true">Shared addresses</button><button data-s="h" aria-pressed="false">Shared transactions</button></span></div>
+  <div class="note" id="nnote">N = newest rows per pool, taken before the window filter. Fewer rows ≠ verified API cost saving.</div>
+ </div>
+</div>
+
+<main id="main" class="wrap"><section class="card" id="lens"><style>
+#lens #rings{grid-template-columns:repeat(var(--cols),minmax(0,1fr));max-height:none;overflow:visible}
+#choices41{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin:12px 0;max-height:210px;overflow:auto}
+#choices41 label{cursor:pointer;font-size:14px}
+#pin41{width:100%}
+#lens .bar41{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #273744}
+@media(max-width:800px){#lens #rings{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<div class="bar4 bar41"><label><b>Pools</b> <select id="size41"></select></label>
+<span id="status41"></span><details id="pin41" hidden><summary>Choose pools · <span id="pinCount"></span></summary>
+<p>Pin any mix. Remaining places favor sampled pools sharing addresses with your picks. With no pins, the sampled list fills in order. Selection stays in this browser. Rules follow display letters.</p>
+<button class="btn sm" id="reset41">Clear pins</button><div id="choices41"></div></details></div>
+
+<div class="bar4"><b>Pool fingerprints</b><div class="seg"><button id="aligned" aria-pressed="true">Window</button><button id="batch" aria-pressed="false">Latest rows</button></div><small id="period4"></small><a href="https://www.coingecko.com/" target="_blank" rel="noopener">GeckoTerminal by CoinGecko ↗</a></div>
+<div id="rings"></div>
+<div class="bar4 key4"><span>Outer → inner</span><span>● Sell share</span><span>● Paired volume¹</span><span>● Top address</span><span>● Linked peers</span><span>Dashed = unavailable</span></div>
+<div id="story4" aria-live="polite"></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:9px 0">
+<button class="btn sm" id="card15">Save insight ↓ PNG</button>
+<button class="btn sm" id="group15">Compare 57 groups ↓</button>
+<button class="btn sm" id="test15">Test coverage ↓</button></div>
+<details><summary>How to read the rings</summary>
+<p>Amber centers mark rotating slots. Blue centers mark reference slots. The first six positions feed the map and group lab. The overview and pair matrix cover the full selection. Each ring shows a share of the observed sample. A full circle means 100%. Select any pool for the counts. A dash means the measure is unavailable. A dark track means zero when a value is reported.</p>
+<p>Outer ring · Sell rows divided by rows with known direction. ¹ Amber · Share of reported USD volume in hashes containing both a buy and a sell in this pool. This includes both legs. It does not measure intent or profit.</p>
+<p>Violet · Share of rows with the most frequent API address. One address may serve many users. Blue · Pools sharing a transaction with this pool, out of all other selected pools. Missing data can lower this observed share.</p>
+<p>Window compares the same time interval. Latest rows uses the newest N records per pool before time filtering, with different start and end times. This switch affects only the fingerprints. Other panels use the selected window.</p></details>
+</section>
+
+ <section class="card" aria-labelledby="vh">
+  <div style="color:#64e9cd;margin-bottom:12px;font-size:13px">Hourly feed · DELTA_HERE</div><h2 id="vh">Pool overview <span class="tag free free-only">Free</span><span class="tag sim pro-only">Explore · masked IDs</span><span class="r note num" id="winlbl"></span></h2>
+  <div class="verdict">
+   <div>
+    <p class="headline" id="headline" aria-live="polite"></p>
+    <p class="sub" id="subline"></p>
+   </div>
+   <div>
+    <div class="tiles" id="tiles"></div>
+   </div>
+  </div>
+  <div class="cbar" id="cbar" role="img"></div>
+  <div class="legend">
+   <span><i class="g-ex">=</i>exact* · † inferred</span>
+   <span><i class="g-lb">≥</i>minimum or range</span>
+   <span><i class="g-un">?</i>unresolved</span>
+   <span><i class="g-no">=0</i>no overlap</span>
+   <a href="#methods" onclick="document.getElementById('methods').open=true">Methodology</a>
+  </div>
+ </section>
+
+ <div class="grid" style="margin-top:16px">
+  <div>
+   <div class="two" style="margin-top:0">
+    <section class="card" aria-labelledby="gh">
+     <h2 id="gh">Map · A–F <span class="r note" id="gnote"></span></h2>
+     <svg id="graph" viewBox="0 0 420 345" width="100%" role="group" aria-label="Pool link graph"></svg>
+     <p class="note" id="groupline" style="margin:4px 0 0"></p>
+    </section>
+    <section class="card" aria-labelledby="ch">
+     <h2 id="ch">Data coverage <span class="r note">UTC</span></h2>
+     <div id="tl"></div>
+    </section>
+   </div>
+
+   <section class="card pro-only" style="margin-top:16px" aria-labelledby="mh">
+    <h2 id="mh">Pair matrix<span class="r note" id="mxnote"></span></h2>
+    <div class="scroll"><table class="mx" id="mx"></table></div>
+   </section>
+  </div>
+
+  <aside class="side">
+   <section class="card free-only" aria-labelledby="lh">
+    <h2 id="lh">Three-pool overlap <span class="tag sim">Pools 4–6</span></h2>
+    <div id="freeGroup"></div>
+    <button class="btn pri" id="goPro">View masked IDs →</button>
+    <hr><p class="note">5-minute check</p><h3>4+ transactions shared by all three?</h3>
+    <button class="btn" onclick="demo3()">Check overlap →</button>
+    <hr><button class="btn sm" onclick="telegram3()">Free hourly digest</button>
+   </section>
+   <section class="card pro-only ev" id="ev" aria-labelledby="evh" tabindex="-1"></section>
+  </aside>
+ </div>
+
+ <section class="card pro-only" style="margin-top:16px" id="lab3">
+ <h2>Three-pool test · A–F <span class="tag sim">Fixed window</span></h2>
+ <div class="ctrl"><select id="scope3" aria-label="Group"></select><select id="window3" aria-label="Group window"></select><select id="field3" aria-label="Group metric"><option value="h">Shared transactions</option><option value="a">Shared addresses</option></select><select id="op3" aria-label="Group operator"><option value=">=">≥</option><option value="<=">≤</option><option value="=">=</option></select><input id="limit3" aria-label="Group threshold" type="number" min="0" value="4" style="width:80px"><button class="btn" id="inspect3">Inspect IDs ↑</button><button class="btn" id="rule3">+ Add to monitor</button></div>
+ <div id="path3" aria-live="polite"></div></section>
+ <section class="card pro-only mon" style="margin-top:16px" aria-labelledby="monh">
+  <h2 id="monh">Monitor builder <span class="tag sim">Preview only</span></h2>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+   <label>Name <input type="text" id="mname" value="Pool activity"></label>
+   <span><span class="lbl" id="ll">Match</span> <span class="seg" role="group" aria-labelledby="ll"><button data-l="ALL" aria-pressed="true">ALL</button><button data-l="ANY" aria-pressed="false">ANY</button></span></span>
+   <span class="note">ALL requires every condition. ANY requires one. Only confirmed matches trigger a preview.</span>
+  </div>
+  <div id="conds"></div>
+  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+   <button class="btn" id="addc">+ Add condition</button>
+   <button class="btn" id="savem">Save monitor</button>
+  </div>
+  <div class="two" style="margin-top:14px">
+   <div><h2>Current result</h2><div id="overall"></div></div>
+   <div><h2>Telegram preview</h2><div id="tgbox"></div></div>
+  </div>
+  <h2 style="margin-top:14px">Saved monitors <span class="note">On this device</span></h2>
+  <ul class="saved" id="saved" style="list-style:none;padding:0;margin:0"></ul>
+ </section>
+
+ <dialog id="freeTG"><button class="btn sm" style="float:right" onclick="this.closest('dialog').close()">Close ×</button><h2>Telegram · Free</h2><p>Hourly samples · + appeared / − disappeared</p><div id="msg">MESSAGE_HERE</div>CHANNEL_HERE</dialog>
+ <section id="omit4" class="card" style="margin-top:16px" hidden><h2>Shared addresses · Window experiment</h2>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px"><b id="omitValues" style="color:#50debd;white-space:pre-wrap;font:600 18px var(--mono)"></b><label style="cursor:pointer"><input type="checkbox" id="omitToggle"> Exclude the common address here</label></div><p id="omitWhy"></p><span class="note">Local simulation · Other panels keep the full sample.</span></section>
+<details class="card" style="margin-top:16px"><summary style="cursor:pointer;font-weight:bold">A–F · 57 groups · <span id="result4"></span></summary>
+ <p class="note">Window only · A hollow group has zero joint matches and a match in every subgroup one size smaller. ? means unresolved. † uses an inferred bound. Letters index the first six displayed pools.</p>
+ <div style="max-height:350px;overflow:auto"><table style="width:100%"><thead><tr><th>Pools</th><th>Shared TX</th><th>Addresses</th></tr></thead><tbody id="body4"></tbody></table></div></details>
+ <details class="card" id="methods" style="margin-top:16px" aria-labelledby="dh">
+  <summary id="dh">Methodology</summary>
+  <p><b>What counts as a link?</b> Two pools are linked when the same transaction appears in both during the selected window. Switch to addresses in Explore to compare senders instead. A sender can be a router or a bot. Each ID counts once per pool.</p>
+  <p><b>Why can three linked pairs have zero transactions in common?</b> A different transaction can link each pair. The three-pool count requires the same ID in all three.</p>
+  <p><b>Holomosaic.</b> This experimental application of M. Japharidze’s principle uses the timing of blockchain events to narrow the count. Every shared ID must appear in all fully covered pools. For a transaction, we can rule out an ID if its timestamp falls strictly inside another pool’s recorded interval and the ID is missing there. Addresses can recur, so this test applies only to transactions.</p>
+  <dl class="defs">
+   <div><dt>Source</dt><dd>GeckoTerminal by CoinGecko. Amber centers can rotate. Blue centers mark reference slots. Letters follow the selection. Saved rules follow letters.</dd></div>
+   <div><dt>Sample</dt><dd>Hourly 2m samples. + seen only now, − seen only before. Only the same pairs with known states count. — means no comparison.</dd></div>
+   <div><dt>Window</dt><dd>The start is included and the end is excluded. Auto finds the longest window up to one hour with five or more covered pools. If fewer qualify, it uses the largest available group. With no eligible group it defaults to two minutes.</dd></div>
+   <div><dt>Coverage</dt><dd>We take up to N recent trades per pool (maximum 300), then filter by time. A covered pool has a record before the window and one at or after its end.</dd></div>
+   <div><dt>Exact* and †</dt><dd>Exact counts assume continuous indexing and matching timestamps for the same transaction. Gaps may go undetected. † marks a count inferred despite partial coverage.</dd></div>
+   <div><dt>Reading the counts</dt><dd>=0 means no overlap under those assumptions. ? means there is too little evidence. ≥ gives a minimum. A range gives both limits.</dd></div>
+   <div><dt>Alerts</dt><dd>A rule is met if every possible count qualifies. If none qualify, it fails. Otherwise it remains unresolved. Personal alerts are previews only.</dd></div>
+  </dl>
+  <p class="note">IDs change with each sample. <button class="btn sm" id="dl">Download masked JSON</button></p>
+ </details><footer class="note" style="padding:20px 0">YoYoY · Holomosaic · GeckoTerminal by CoinGecko · END_HERE</footer>
+</main>
+
+<script id="raw" type="application/json">DATA_HERE</script>
+<script>
+"use strict";
+const RAW = JSON.parse(document.getElementById('raw').textContent);
+const L = 'ABCDEF'.split('');
+const END = Date.parse('END_HERE');
+const DEXN = {'pumpswap':'PumpSwap','pancakeswap-v3-solana':'PancakeSwap v3','raydium-clmm':'Raydium CLMM','meteora':'Meteora'};
+const POOLS = RAW.map((p,i)=>({L:L[i], name:p.name, dex:DEXN[p.dex]||p.dex, addr:p.address,
+  rows:p.rows.map(r=>({t:Date.parse(r[0]), iso:r[0], h:r[1], a:r[2],side:r[3],usd:r[4]}))}));
+const PAIRS=[]; for(let i=0;i<L.length;i++)for(let j=i+1;j<6;j++)PAIRS.push([i,j]);
+const GROUP=[3,4,5];
+
+const S = {plan:'free', w:2, n:300, sig:'h', sel:{type:'g'}, logic:'ALL',
+  conds:[
+    {w:2, scope:'G', sig:'a', op:'>=', k:3},
+    {w:5, scope:'G', sig:'h', op:'>=', k:4},
+    {w:5, scope:'0-*', sig:'a', op:'>=', k:1},
+  ]};
+
+const hm = t => new Date(t).toISOString().slice(11,19);
+const fullT = t => new Date(t).toISOString().replace('T',' ').slice(0,19);
+const short = s => s.slice(0,4)+'…'+s.slice(-4);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- core computation ---------- */
+let durable=true,store3
+try{store3=localStorage;store3.setItem('yoyoy.test','1');store3.removeItem('yoyoy.test')}catch{durable=false;let mem={};store3={getItem:k=>mem[k],setItem:(k,v)=>mem[k]=v}}
+const cache = {};
+function snap(w,n){
+  const key=w+'|'+n; if(cache[key]) return cache[key];
+  const start = END - w*60000;
+  const pools = POOLS.map(p=>{
+    const rows=p.rows.slice(0,n);
+    const newest=rows[0]?.t??-Infinity, oldest=rows[rows.length-1]?.t??Infinity;
+    const endC = newest>=END, startC = oldest<start;
+    const inW = rows.filter(r=>r.t>=start && r.t<END);
+    const H=new Map(), A=new Map();
+    for(const r of inW){ (H.get(r.h)||H.set(r.h,[]).get(r.h)).push(r); (A.get(r.a)||A.set(r.a,[]).get(r.a)).push(r); }
+    return {p, rows, newest, oldest, endC, startC, cov:endC&&startC, inW, H, A};
+  });
+  cache[key]={w,n,start,pools}; return cache[key];
+}
+function minN(i,w){ for(let n=30;n<=300;n+=30){ if(snap(w,n).pools[i].cov) return n; } return null; }
+function setFor(sp,i,sig){ return sig==='a'?sp.pools[i].A:sp.pools[i].H; }
+function inter(sp,idx,sig){
+  const sets=idx.map(i=>setFor(sp,i,sig));
+  const [f,...rest]=sets; const out=[];
+  for(const k of f.keys()) if(rest.every(s=>s.has(k))) out.push(k);
+  return out;
+}
+// result: {v, exact, keys, idx}
+// YoYoY • finite-set interpretation of formation conditions and retained properties.
+// An observed ID witnesses membership. A missing ID excludes a candidate only
+// under the continuity assumptions described in the interface.
+function measure(sp,idx,sig){
+ const keys=inter(sp,idx,sig),v=keys.length, covered=idx.filter(i=>sp.pools[i].cov);
+ const base={v,keys,idx,sig,covered,exact:false,hi:Infinity,proof:[]}
+ if(covered.length===idx.length)return {...base,exact:true,hi:v}
+ if(!covered.length)return base
+ // Every joint event must occur in every bounded constituent.
+ const anchor=inter(sp,covered,sig),known=new Set(keys)
+ let hi=0
+ for(const id of anchor){
+   const t=setFor(sp,covered[0],sig).get(id)[0].t
+   const excludes=sig==='a'?[]:idx.filter(i=>{
+    const p=sp.pools[i];return !p.H.has(id)&&p.oldest<t&&t<p.newest
+   })
+   if(!excludes.length)hi++
+   base.proof.push({id,t,why:known.has(id)?'Observed':excludes.length?'Excluded · '+excludes.map(i=>L[i]).join('·'):'Open'})
+ }
+ return {...base,hi,exact:v===hi}
+}
+function cls(m){return m.exact?(m.v?'ex':'no'):m.v?'lb':'un'}
+function fmt(m){return m.exact?(m.covered.length===m.idx.length?'=':'=†')+m.v:Number.isFinite(m.hi)?m.v+'–'+m.hi:m.v?'≥'+m.v:'?'}
+function tri(m,op,k){
+ if(!Number.isSafeInteger(k)||k<0)return 'UNK'
+ if(op==='>=')return m.v>=k?'MET':m.hi<k?'NOT':'UNK'
+ if(op==='<=')return m.hi<=k?'MET':m.v>k?'NOT':'UNK'
+ return k<m.v||k>m.hi?'NOT':m.exact?'MET':'UNK'
+}
+// Query-specific replay: only retain one chosen field, its times and time limits.
+// Stops at the first decisive batch. Dashboard computes its full bounds separately.
+function decide(idx,w,n,sig,op,k){
+ let pools=[],read=0,answer
+ const start=END-w*60000
+ for(const i of idx)pools[i]={A:new Map(),H:new Map(),cov:false,newest:-Infinity,oldest:Infinity}
+ for(let b=0;b<n;b+=30){
+  for(const i of idx){
+   const p=pools[i];if(p.cov)continue
+   for(let j=b;j<Math.min(n,b+30,POOLS[i].rows.length);j++){
+    let r=POOLS[i].rows[j];read++
+    p.newest=Math.max(p.newest,r.t);p.oldest=r.t
+    if(r.t<start){p.cov=p.newest>=END;break}
+    if(r.t<END)(sig==='a'?p.A:p.H).set(r[sig],[{t:r.t}])
+   }
+  }
+  let m=measure({pools},idx,sig),r=tri(m,op,k)
+  answer={m,r,read}
+  if(r!=='UNK')break
+ }
+ return answer
+}
+
+function poolWhy(sp,i){
+  const q=sp.pools[i];
+  if(q.cov) return null;
+  if(!q.rows.length)return "Pool unavailable";if(!q.endC) return `${q.p.L}: no record at/after window end (newest ${hm(q.newest)})`;
+  const mn=minN(i,sp.w);
+  return `${q.p.L}: oldest of top-${sp.n} is ${hm(q.oldest)}, not before start ${hm(sp.start)}`+(mn?` — exact from N≥${mn}`:' — not reachable within the 300-row source cap');
+}
+function linkAny(sp,i,j){ // either signal
+  const a=measure(sp,[i,j],'a'), h=measure(sp,[i,j],'h');
+  if(a.v>0||h.v>0) return {st:(a.exact?'ex':'lb'), a, h};
+  if(a.exact) return {st:'no', a, h};
+  return {st:'un', a, h};
+}
+
+/* ---------- rendering ---------- */
+const $=id=>document.getElementById(id);
+function nm(i){ return S.plan==='pro' ? POOLS[i].L : '•'; }
+
+function proNow(){return S.plan==='pro'}
+const isReplay=false;
+const bank=POOLS.slice(), pins=new Set(), label=i=>i<26?String.fromCharCode(65+i):'A'+String.fromCharCode(65+i-26)
+bank.forEach((p,i)=>{p.key=RAW[i].key||p.addr||String(i);p.slot=i})
+const prefKey='yoyoy41.'+(isReplay?'replay':'live')
+let prefs={free:isReplay?6:12,pro:12}
+try{
+ const saved=JSON.parse(store3.getItem(prefKey)||'{}')
+ for(const key of ['free','pro'])if(Number.isInteger(saved[key])&&saved[key]>=6&&saved[key]<=(key==='free'?12:48))prefs[key]=saved[key]
+ for(const k of saved.keys||[])if(bank.some(p=>p.key===k)&&pins.size<prefs.pro)pins.add(k)
+}catch{}
+let active=''
+function choose(){
+ const pro=proNow(),limit=pro?48:12,count=prefs[S.plan]
+ const id=S.plan+count+'|'+[...pins].join(',')
+ if(active===id)return
+ active=id
+ const poolSet=bank.slice(0,limit)
+ const fixed=poolSet.filter(p=>pins.has(p.key))
+ const anchors=new Set(fixed.flatMap(p=>p.rows.map(r=>r.a)))
+ const rank=p=>p.rows.length?1+new Set(p.rows.filter(r=>anchors.has(r.a)).map(r=>r.a)).size:0
+ const scores=poolSet.map(rank)
+ let selected
+ if(pro){
+  const rest=poolSet.filter(p=>!pins.has(p.key)).sort((a,b)=>scores[b.slot]-scores[a.slot])
+  selected=[...fixed,...rest].slice(0,count)
+ }else if(!isReplay&&count<=8)selected=[bank[0],bank[1],bank[6],...bank.slice(3,6),...bank.slice(7,count+1)]
+ else selected=poolSet.slice(0,count)
+ POOLS.splice(0,POOLS.length,...selected)
+ L.splice(0,L.length,...selected.map((p,i)=>p.L=label(i)))
+ PAIRS.length=0
+ L.forEach((_,j)=>{for(let i=0;i<j;i++)PAIRS.push([i,j])})
+ Object.keys(cache).forEach(k=>delete cache[k])
+ picked=0
+ S.sel={type:'g'}
+ $('omitToggle').checked=false
+ $('size41').innerHTML=Array.from({length:limit-5},(_,i)=>'<option>'+ (i+6)+'</option>').join('')
+ $('size41').value=count
+ for(const o of $('size41').options)o.disabled=pro&&+o.value<pins.size
+ $('pin41').hidden=!pro
+ $('pinCount').innerText=pins.size+' pinned · '+(prefs.pro-pins.size)+' auto'
+ $('choices41').innerHTML=pro?poolSet.map(p=>`<label><input type="checkbox" value="${p.slot}" ${pins.has(p.key)?'checked':pins.size>=count?'disabled':''}> ${esc(p.name)} ${p.rows.length?'':' · no sample'}</label>`).join(''):''
+ const available=selected.filter(p=>p.rows.length).length
+ $('status41').innerText=available+'/'+count+' sampled · '+PAIRS.length+' pairs'+(available<count?' · missing trades stay unknown':'')
+ $('rings').style.setProperty('--cols',count>6?4:6)
+ $('score32')&&($('score32').innerText='')
+ try{store3.setItem(prefKey,JSON.stringify({...prefs,keys:[...pins]}))}catch{}
+}
+$('size41').onchange=e=>{prefs[S.plan]=+e.target.value;render();renderSaved()}
+$('choices41').onchange=e=>{const p=bank[+e.target.value];if(e.target.checked)pins.add(p.key);else pins.delete(p.key);render();renderSaved()}
+$('reset41').onclick=()=>{pins.clear();render();renderSaved()}
+
+let picked=0,latest=false;
+let firstLens=true;
+function fingerprints(sp,n){
+ const pools=sp.pools.map(p=>latest?p.rows:p.inW)
+ if(firstLens){picked=Math.max(0,pools.findIndex(r=>r.length));firstLens=false}
+ const tx=pools.map(rows=>new Set(rows.map(r=>r.h)))
+ const pct=x=>x==null?'—':(x*100).toFixed(1)+'%'
+ const colors=['#50debd','#ffc269','#c4a7ff','#78bfff']
+ const arc=(r,x,i)=>`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${x==null?'#596875':'#283443'}" stroke-width="6" stroke-dasharray="${x==null?'2 5':'none'}"/>`+(x>0?`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${colors[i]}" stroke-width="6" pathLength="100" stroke-dasharray="${100*x} 100" transform="rotate(-90 60 60)"/>`:'')
+ $('aligned').setAttribute('aria-pressed',!latest);$('batch').setAttribute('aria-pressed',latest)
+ $('period4').textContent=latest?'Up to '+n+' rows each · different time spans':duration(S.w)+' · same interval'
+ $('rings').innerHTML=pools.map((rows,i)=>{
+  const total=rows.length,addr=new Map,dirs=new Map
+  for(const r of rows){
+   addr.set(r.a,(addr.get(r.a)||0)+1)
+   if(!dirs.has(r.h))dirs.set(r.h,new Set)
+   dirs.get(r.h).add(r.side)
+  }
+  const mixed=r=>dirs.get(r.h).has('buy')&&dirs.get(r.h).has('sell')
+  const vol=rows.reduce((v,r)=>v+r.usd,0)
+  const known=total&&rows.every(r=>['buy','sell'].includes(r.side))
+  const sells=rows.filter(r=>r.side==='sell').length
+  const top=Math.max(0,...addr.values())
+  const peers=tx.filter((other,j)=>i!==j&&[...tx[i]].some(h=>other.has(h))).length
+  const share=known&&vol>0&&rows.every(r=>Number.isFinite(r.usd))?rows.filter(mixed).reduce((v,r)=>v+r.usd,0)/vol:null
+  const vals=[known?sells/total:null,share,total?top/total:null,total?peers/(L.length-1):null]
+  const title=esc(POOLS[i].name.replace(/ \/ SOL$/,'').slice(0,20))
+  if(i===picked){
+   const note=latest?'Span '+span4(rows[0]?.t-rows.at(-1)?.t):sp.pools[i].cov?'Covered':'Partial coverage'
+   let line=share>0?pct(share)+' of volume came from buys and sells paired within the same transaction.':top>1?top+' of '+total+' trades shared one API address.':known?sells+' of '+total+' trades were sells.':tx[i].size+' distinct transactions.'
+   if(known&&sells>top&&!(share>0.5))line=sells+' of '+total+' trades were sells.'
+   if(known&&total-sells>top&&total-sells>sells&&!(share>0.5))line=(total-sells)+' of '+total+' trades were buys.'
+   if(share>0 && share<=0.5 && !line.includes('volume') && top>sells && top>=total-sells)line=top+' of '+total+' trades shared one API address.'
+   if(!total)line='No trades observed here. Activity remains unknown.'
+   $('story4').innerHTML='<strong>'+title+' · '+line+'</strong>'+(total?'<div class="stats4">'+[note,tx[i].size+' transactions',addr.size+' addresses','Sell '+pct(vals[0]),'Paired '+pct(share),'Top address '+pct(vals[2]),peers+'/'+(L.length-1)+' peers linked'].map(s=>'<span>'+s+'</span>').join('')+'</div>':'')
+  }
+  return `<button type="button" aria-pressed="${picked===i}" data-pool="${i}"><svg viewBox="0 0 120 120" aria-hidden="true">${vals.map((x,j)=>arc(54-j*10,x,j)).join('')}<circle cx="60" cy="60" r="18" fill="${POOLS[i].slot<3?'#9b521d':'#235990'}"/><text x="60" y="67" text-anchor="middle" fill="white" font-size="21">${L[i]}</text></svg>${proNow()&&pins.has(POOLS[i].key)?'★ ':''}${title}<small>${sp.pools[i].rows.length?total+' trades':'No sample'}</small></button>`
+ }).join('')
+}
+$('rings').onclick=e=>{const x=e.target.closest('button');if(x){picked=+x.dataset.pool;fingerprints(snap(S.w,proNow()?S.n:300),proNow()?S.n:300);$('rings').children[picked].focus({preventScroll:true})}}
+$('aligned').onclick=()=>{latest=false;render()}
+$('batch').onclick=()=>{latest=true;render()}
+function groups4(sp){
+ const g=[1,3,4,5],ids=inter(sp,g,'a')
+ const block=$('omit4')
+ block.hidden=!(ids.length===1&&g.every(i=>sp.pools[i].cov))
+ if(!block.hidden){
+   const count=idx=>new Set([...inter(sp,idx,'a')].filter(a=>!$('omitToggle').checked||a!==ids[0])).size
+   $('omitValues').innerText='B · D · E · F   '+count(g)+'     /     D · E · F   '+count(g.slice(1))
+   $('omitWhy').innerText=$('omitToggle').checked?'The four-pool overlap disappears. The three-pool overlap remains.':'One address appears in all four pools. Exclude it to test which links depend on it.'
+   if($('omitToggle').checked&&count(g.slice(1))===0)$('omitWhy').innerText='Both overlaps disappear.'
+ }
+ const byMask=new Map()
+ for(let m=1;m<64;m++){
+  const ids=L.slice(0,6).map((_,i)=>i).filter(i=>m&(1<<i))
+  if(ids.length<2)continue
+  const cell=s=>{
+   const r=measure(sp,ids,s)
+   const hollow=ids.length>=3&&r.hi===0&&ids.every(i=>byMask.get(m^(1<<i))[s].v>0)
+   return {...r,hollow}
+  }
+  byMask.set(m,{ids,h:cell('h'),a:cell('a')})
+ }
+ const all=[...byMask.values()]
+ const hollow=all.filter(g=>g.h.hollow&&g.a.v>0)
+ const name=g=>g.ids.map(i=>L[i]).join(' · ')
+ $('result4').innerText=hollow.length?name(hollow[0])+' — all subgroups share transactions, the full group shares only addresses.':'Compare shared transactions and addresses across all groups.'
+ const value=r=>fmt(r)+(r.hollow?' · hollow':'')
+ $('body4').innerHTML=all.sort((x,y)=>Number(y.h.hollow)-Number(x.h.hollow)||y.a.v-x.a.v).map(g=>'<tr><td>'+name(g)+'</td><td class="g-'+cls(g.h)+'">'+value(g.h)+'</td><td class="g-'+cls(g.a)+'">'+value(g.a)+'</td></tr>').join('')
+}
+
+$('omitToggle').onchange=()=>groups4(snap(S.w,proNow()?S.n:300))
+function span4(ms){const sec=Math.round(ms/1000)||0;return Math.floor(sec/3600)+'h '+Math.floor(sec/60)%60+'m '+sec%60+'s'}
+
+function render(){
+  choose()
+  document.body.className=S.plan;
+  $('planFree').setAttribute('aria-pressed',S.plan==='free'); $('planPro').setAttribute('aria-pressed',S.plan==='pro');
+  document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===S.w));
+  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.sig));
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.logic));
+  const n = S.plan==='pro'?S.n:300;
+  $('n').value=S.n; $('nv').textContent=S.n;
+  if(S.plan==='free'&&!['auto','ref'].includes(mode))mode='auto'
+  if(!proNow())S.sig='h'
+  $('windowMain').value=mode
+  for(const o of $('windowMain').options)o.disabled=!proNow()&&!['auto','ref'].includes(o.value)
+  S.w=mode==='auto'?optimal(n):mode==='ref'?2:+mode
+  const sp=snap(S.w,n)
+  $('meta').textContent=(Date.now()-END>4800000?'STALE · ':'HOURLY · ')+new Date(END).toISOString().slice(0,10)+' · '+hm(sp.start)+' – '+hm(END)+' UTC'
+  $('winlbl').textContent=duration(S.w)+' · N='+n
+  const b=sp.pools.filter(x=>x.cov).length
+  $('nnote').textContent=mode==='auto'?'Auto · '+duration(S.w)+' · '+(b<5?'fewer than 5 pools covered':'5+ pools covered'):'Fixed · '+duration(S.w)+' · hourly snapshot'
+  if(proNow())showModel(sp)
+  const group=measure(sp,GROUP,'h'),cnt=PAIRS.filter(([i,j])=>GROUP.includes(i)&&GROUP.includes(j)&&measure(sp,[i,j],'h').v).length
+  $('freeGroup').innerHTML='<p>'+cnt+'/3 pairs linked</p><div class="big3">'+fmt(group)+'</div><p>Transactions in all three pools</p>'
+  fingerprints(sp,n);groups4(sp);renderVerdict(sp); renderGraph(sp); renderTL(sp);
+  if(S.plan==='pro'){ renderMatrix(sp); renderEvidence(sp); renderMonitor(); }
+  location.replace('#'+new URLSearchParams({plan:S.plan,w:mode,n:S.n,s:S.sig,sel:S.sel.type==='g'?'G':S.sel.i+'-'+S.sel.j}).toString());
+}
+
+function poolStates(sp){
+  return POOLS.map((_,i)=>{
+    const q=sp.pools[i];
+    
+    let linked=false, allNo=true;
+    for(let j=0;j<L.length;j++){ if(j===i) continue;
+      const m=measure(sp,[i,j],S.sig),l=m.v>0?'y':m.exact?'no':'un';
+      if(l==='y') linked=true;
+      if(l==='un') allNo=false;
+    }
+    if(linked) return 'linked';
+    if(!q.endC&&!q.inW.length)return 'unobs';return (q.cov&&allNo)?'iso':'unk';
+  });
+}
+
+function renderVerdict(sp){
+  const st=poolStates(sp);
+  const c=k=>st.filter(x=>x===k).length;
+  const ms=PAIRS.map(p=>measure(sp,p,S.sig)),pr=ms.map(cls)
+  const ex=ms.filter(x=>x.exact).length,lb=ms.filter(x=>x.v&&!x.exact).length,un=ms.length-ex-lb
+  const g=measure(sp,GROUP,S.sig),sigWord=S.sig==='a'?'addresses':'transactions'
+  $('headline').textContent=c('linked')?c('linked')+' of '+L.length+' pools linked by shared '+sigWord:'No confirmed links in this window'
+  const bits=[];
+  if(c('iso')) bits.push(`${c('iso')} isolated (confirmed)`);
+  if(c('unk')) bits.push(`${c('unk')} unresolved`);
+  if(c('unobs')) bits.push(`${c('unobs')} no data`);
+  $('subline').textContent='Pairs: '+ms.filter(x=>x.v>0).length+' linked · '+ms.filter(x=>x.exact&&!x.v).length+' with no overlap · '+un+' unresolved'+(c('unobs')?' · '+c('unobs')+(c('unobs')===1?' pool':' pools')+' outside this window':'')
+  $('tiles').innerHTML=tile(ex+'/'+ms.length,'exact counts*')+tile(lb,'partial counts')+tile(un,'unresolved pairs')
+  const seg=(k,n,lab)=>n?`<div class="${k}" style="flex:${n}" title="${n} ${lab}">${k==='ex'?'=':k==='lb'?'≥':'?'} ${n}</div>`:'';
+  $('cbar').innerHTML=seg('ex',ex,'exact')+seg('lb',lb,'lower bound')+seg('un',un,'unknown');
+  $('cbar').setAttribute('aria-label',`Pairs: ${ex} exact, ${lb} lower bound, ${un} unresolved, of ${ms.length}`);
+}
+function tile(v,l){return `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`}
+function clusterText(sp){
+  // connected components over confirmed links
+  const adj=POOLS.map(()=>[]);
+  PAIRS.forEach(([i,j])=>{ if(measure(sp,[i,j],S.sig).v>0){adj[i].push(j);adj[j].push(i);} });
+  const seen=new Set(), comps=[];
+  for(let i=0;i<L.length;i++){ if(seen.has(i)||!adj[i].length) continue; const st=[i],c=[]; seen.add(i);
+    while(st.length){const x=st.pop();c.push(x);for(const y of adj[x]) if(!seen.has(y)){seen.add(y);st.push(y);}}
+    comps.push(c.sort()); }
+  return comps.map(c=>c.map(i=>L[i]).join('·')).join(' and ');
+}
+
+/* graph */
+const POS=[[100,85],[205,60],[100,255],[350,100],[335,255],[200,295]]; // A..F
+const LBL=[1,-1,1,-1,1,1]; // label below(1)/above(-1)
+function renderGraph(sp){
+  const pro=S.plan==='pro'; const st=poolStates(sp);
+  let s='';
+  const drawn=[];
+  PAIRS.forEach(([i,j])=>{
+    if(j>=6)return;let k,label,m;
+    m=measure(sp,[i,j],S.sig);k=cls(m);label=fmt(m);
+    if(k==='no') return;
+    const [x1,y1]=POS[i],[x2,y2]=POS[j];
+    const col={ex:'var(--ex)',lb:'var(--lb)',un:'#3d4a59'}[k];
+    const dash={ex:'',lb:'7 5',un:'2 5'}[k];
+    const wdt = k==='un'?1.2 : pro ? Math.min(7,1.5+Math.log2(1+m.v)*1.3) : 2.5;
+    const sel = pro && S.sel.type==='pair' && S.sel.i===i && S.sel.j===j;
+    const desc = pro ? `${L[i]}–${L[j]}: ${label} ${S.sig==='a'?'shared addresses':'shared transactions'}${k==='lb'?' (lower bound)':k==='un'?' (unknown)':' (exact)'}` : (k==='un'?'Link unknown':'Link present');
+    s+=`<g class="edge" ${pro?`tabindex="0" role="button" aria-label="${esc(desc)}" data-i="${i}" data-j="${j}"`:''}>
+      <line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="16"/>
+      <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${sel?'#7cc4ff':col}" stroke-width="${wdt}" stroke-dasharray="${dash}" stroke-linecap="round"><title>${esc(desc)}</title></line></g>`;
+    if(pro && m.v>0){ drawn.push([(x1+x2)/2,(y1+y2)/2,label,k]); }
+  });
+  drawn.forEach(([x,y,t,k])=>{ s+=`<g pointer-events="none"><rect x="${x-17}" y="${y-10}" width="34" height="19" rx="4" fill="#0a0e13" stroke="${k==='ex'?'var(--ex)':'var(--lb)'}" stroke-width=".8"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#e6edf3">${t}</text></g>`; });
+  POOLS.forEach((p,i)=>{
+    if(i>=6)return;const [x,y]=POS[i];
+    const groupLinks=st.slice(0,6).map((_,j)=>j===i?null:measure(sp,[i,j],S.sig)).filter(Boolean);
+    const k=groupLinks.some(r=>r.v)?'linked':!sp.pools[i].inW.length?'unobs':groupLinks.every(r=>r.exact)?'iso':'unk';
+    const ring={linked:'var(--tx)',iso:'var(--no)',unk:'var(--un)',unobs:'var(--un)'}[k];
+    const dash={linked:'',iso:'',unk:'3 3',unobs:'2 4'}[k];
+    const glyph={linked:'',iso:'○',unk:'?',unobs:'✕'}[k];
+    const stTxt={linked:'linked',iso:'isolated',unk:'unresolved',unobs:'no data'}[k];
+    s+=`<g class="node"><circle cx="${x}" cy="${y}" r="21" fill="${k==='linked'?'#1b2836':'#0f151c'}" stroke="${ring}" stroke-width="1.6" stroke-dasharray="${dash}"/>
+      <text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="700" fill="${k==='linked'?'#e6edf3':'#93a1b0'}">${p.L}</text>
+      <text x="${x}" y="${LBL[i]>0?y+37:y-28}" text-anchor="middle" font-size="10.5" fill="#93a1b0" paint-order="stroke" stroke="#10161e" stroke-width="4" stroke-linejoin="round">${pro?esc(p.name.replace(' 0.01%','')):''}${pro?' · ':''}${stTxt}</text>
+      <title>${pro?esc(p.name+' · '+p.dex+' — '):''}${stTxt}</title></g>`;
+  });
+  $('graph').innerHTML=s;
+  $('gnote').textContent = pro ? (S.sig==='a'?'shared addresses':'shared transactions') : 'shared transactions';
+  const gA=measure(sp,GROUP,'a'), gH=measure(sp,GROUP,'h');
+  $('groupline').innerHTML = pro
+    ? `<button class="btn sm" id="gsel">Group D·E·F</button> common addresses <b class="num g-${cls(gA)}">${fmt(gA)}</b> · common transactions <b class="num g-${cls(gH)}">${fmt(gH)}</b>`
+    : `Solid · exact* &nbsp; Dashed · partial &nbsp; Dotted · unresolved`;
+  if(pro){
+    document.querySelectorAll('.edge[data-i]').forEach(g=>{
+      const go=()=>{S.sel={type:'pair',i:+g.dataset.i,j:+g.dataset.j}; render(); $('ev').focus();};
+      g.addEventListener('click',go); g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+    });
+    $('gsel').onclick=()=>{S.sel={type:'g'}; render(); $('ev').focus();};
+  }
+}
+
+/* coverage timeline */
+function renderTL(sp){
+  const pro=S.plan==='pro';
+  const d0=END-Math.max(6.5,sp.w*1.1)*60000, d1=END+2*60000, W=520, Hh=26;
+  const x=t=>Math.max(0,Math.min(W,(t-d0)/(d1-d0)*W));
+  let html='';
+  POOLS.forEach((p,i)=>{
+    const q=sp.pools[i];
+    let svg=`<svg viewBox="0 0 ${W} ${Hh}" width="100%" height="${Hh}" preserveAspectRatio="none" aria-hidden="true">`;
+    svg+=`<rect x="${x(sp.start)}" y="0" width="${x(END)-x(sp.start)}" height="${Hh}" fill="#1c2836"/>`;
+    if(q.newest>=d0){
+      const a=x(q.oldest), b=x(q.newest);
+      svg+=`<rect x="${a}" y="8" width="${Math.max(2,b-a)}" height="10" fill="${q.cov?'#24493f':'#4a3d22'}" rx="2"/>`;
+      for(const r of q.rows){ if(r.t>=d0&&r.t<=d1) svg+=`<line x1="${x(r.t)}" x2="${x(r.t)}" y1="9" y2="17" stroke="${q.cov?'#3dd6b5':'#f2b84b'}" stroke-opacity=".5" stroke-width="1"/>`; }
+      if(q.oldest<d0) svg+=`<text x="2" y="16" font-size="10" fill="#93a1b0">◀</text>`;
+    } else {
+      svg+=`<line x1="0" x2="14" y1="13" y2="13" stroke="#8a97a6" stroke-dasharray="2 3"/>`;
+    }
+    svg+=`<line x1="${x(sp.start)}" x2="${x(sp.start)}" y1="0" y2="${Hh}" stroke="#7cc4ff" stroke-width="1"/><line x1="${x(END)}" x2="${x(END)}" y1="0" y2="${Hh}" stroke="#7cc4ff" stroke-width="1" stroke-dasharray="3 2"/></svg>`;
+    let status;
+    if(!q.rows.length)status='No sample';else if(q.cov) status=`<span class="g-ex">✓ covered</span> · ${new Set(q.inW.map(r=>r.h)).size} tx in window`;
+    else if(!q.endC&&q.inW.length)status=`<span class="g-lb">◐ end not reached</span>`;else if(!q.endC) status=`<span class="g-un">Outside window</span> · latest record ${new Date(q.newest).toISOString().slice(5,10)} ${hm(q.newest)}`;
+    else { const mn=minN(i,sp.w); status=`<span class="g-lb">◐ start not reached</span> · ≥${new Set(q.inW.map(r=>r.h)).size} tx · ${mn?(pro?'exact from N≥'+mn:'needs more depth'):'insufficient history'}`; }
+    html+=`<div class="tl-row"><div class="tl-name">${pro?`<b>${p.L}</b> ${esc(p.name.replace(' 0.01%',''))}<small>${esc(p.dex)}</small>`:` ${p.L} · ${esc(p.name)}`}</div><div>${svg}</div><div class="tl-st">${status}</div></div>`;
+  });
+  html+=`<div class="tl-row"><div></div><div class="note num" style="display:flex;justify-content:space-between;gap:6px"><span>${hm(d0).slice(0,5)}</span><span>▮ window ${hm(sp.start)}–${hm(END)}</span><span>${hm(d1).slice(0,5)}</span></div></div>`;
+  $('tl').innerHTML=html;
+}
+
+/* matrix */
+function renderMatrix(sp){
+  let h='<thead><tr><th scope="col"></th>'+L.map(l=>`<th scope="col">${l}</th>`).join('')+'</tr></thead><tbody>';
+  for(let i=0;i<L.length;i++){
+    h+=`<tr><th scope="row" title="${esc(POOLS[i].name+' · '+POOLS[i].dex)}">${L[i]}</th>`;
+    for(let j=0;j<L.length;j++){
+      if(j<=i){ h+=`<td class="diag"></td>`; continue; }
+      const m=measure(sp,[i,j],S.sig), k=cls(m);
+      const sel=S.sel.type==='pair'&&S.sel.i===i&&S.sel.j===j;
+      h+=`<td><button class="g-${k}" data-i="${i}" data-j="${j}" aria-pressed="${sel}" aria-label="${L[i]}–${L[j]} ${fmt(m)}">${fmt(m)}</button></td>`;
+    }
+    h+='</tr>';
+  }
+  $('mx').innerHTML=h+'</tbody>';
+  $('mx').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.sel={type:'pair',i:+b.dataset.i,j:+b.dataset.j}; render(); $('ev').focus();});
+  $('mxnote').textContent=S.sig==='a'?'unique shared addresses':'unique shared transactions';
+}
+
+/* evidence */
+function renderEvidence(sp){
+  const idx = S.sel.type==='g'?(S.sel.ids||GROUP):[S.sel.i,S.sel.j];
+  const m=measure(sp,idx,S.sig), k=cls(m);
+  const title = idx.map(i=>L[i]).join(S.sel.type==='g'?'·':' — ');
+  const names = idx.map(i=>`${esc(POOLS[i].name)} <span class="note">(${esc(POOLS[i].dex)})</span>`).join(' × ');
+  const whys = idx.map(i=>poolWhy(sp,i)).filter(Boolean);
+  const stTxt = m.proof.length?'See how each ID affects the count below.':{ex:`Exact*: ${m.v} · N=${sp.n}`, no:`Exact*: none · N=${sp.n}`,
+    lb:`Lower bound: at least ${m.v}. ${whys.join('; ')}.`, un:`Insufficient data. ${whys.join('; ')}.`}[k];
+  let rows='';
+  const sorted = m.keys.map(key=>{
+    const per = idx.map(i=>setFor(sp,i,S.sig).get(key));
+    const first=Math.min(...per.flat().map(r=>r.t));
+    return {key,per,first};
+  }).sort((a,b)=>a.first-b.first);
+  if(S.sig==='a'){
+    sorted.forEach(({key,per})=>{
+      rows+=`<tr><td><span>${short(key)}</span> <button class="copy" data-c="${key}" aria-label="Copy address">copy</button></td>`+
+        per.map(rs=>{const ts=rs.map(r=>r.t); const u=new Set(rs.map(r=>r.h)).size; return `<td class="num">${u} tx<br>${hm(Math.min(...ts))}${ts.length>1&&Math.max(...ts)!==Math.min(...ts)?'–'+hm(Math.max(...ts)):''}</td>`;}).join('')+'</tr>';
+    });
+  } else {
+    sorted.forEach(({key,per})=>{
+      rows+=`<tr><td><span>${short(key)}</span> <button class="copy" data-c="${key}" aria-label="Copy hash">copy</button></td>`+
+        per.map(rs=>`<td class="num">${hm(rs[0].t)}<br><span class="note">${short(rs[0].a)}</span></td>`).join('')+'</tr>';
+    });
+  }
+  const span = sorted.length? `Shared events from <b class="num">${hm(sorted[0].first)}</b> to <b class="num">${hm(Math.max(...sorted.map(s=>Math.max(...s.per.flat().map(r=>r.t)))))}</b> UTC.`:'';
+  $('ev').innerHTML=`
+   <div class="crumb"><button id="back">Overview</button> › ${title} · ${duration(S.w)} · N=${sp.n}</div>
+   <h3>${title}</h3><div class="note">${names}</div>
+   <div class="st ${k==='no'?'ex':k}"><b class="num g-${k}" style="font-size:18px">${fmt(m)}</b> ${S.sig==='a'?'shared addresses':'shared transactions'}<br>${esc(stTxt)}</div>
+   ${boundsPanel(m)}<div class="seg" role="group" aria-label="Signal" style="margin-bottom:8px"><button data-s2="a" aria-pressed="${S.sig==='a'}">Addresses</button><button data-s2="h" aria-pressed="${S.sig==='h'}">Transactions</button></div>
+   <p class="note" style="margin:0 0 8px">${span}</p>
+   ${sorted.length?`<div class="evl"><table><thead><tr><th>${S.sig==='a'?'Address':'Tx hash'}</th>${idx.map(i=>`<th>${L[i]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`
+     :`<p class="note">No shared ${S.sig==='a'?'addresses':'transactions'} seen.</p>`}
+   <p class="note" style="margin-top:10px">IDs rotate each sample. <button class="btn sm" id="csv">Export CSV</button></p>`;
+  $('back').onclick=()=>{ $('headline').scrollIntoView({behavior:'smooth'}); $('headline').focus?.(); };
+  $('ev').querySelectorAll('[data-s2]').forEach(b=>b.onclick=()=>{S.sig=b.dataset.s2; render();});
+  $('ev').querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(b.dataset.c); b.textContent='copied';});
+  $('csv').onclick=()=>{
+    let c='key,'+idx.map(i=>L[i]+'_utc,'+L[i]+'_tx').join(',')+'\n';
+    sorted.forEach(({key,per})=>{ c+=key+','+per.map(rs=>rs.map(r=>r.iso).join(' ')+','+rs.map(r=>r.h).join(' ')).join(',')+'\n'; });
+    if(m.proof.length)c+='\nCandidate,UTC,Status\n'+m.proof.map(p=>[p.id,fullT(p.t),p.why].join(',')).join('\n')
+    dlBlob(c,`yoyoy-${title.replace(/\W/g,'')}-${S.w}m-N${sp.n}-${S.sig}.csv`,'text/csv');
+  };
+}
+function dlBlob(text,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();}
+
+/* monitors */
+function scopeOpts(){
+  let o=`<option value="G">D·E·F (all three)</option>`;
+  PAIRS.forEach(([i,j])=>o+=`<option value="${i}-${j}">${L[i]}–${L[j]}</option>`);
+  L.forEach((l,i)=>o+=`<option value="${i}-*">${l}–any pool</option>`);
+  for(const opt of $('scope3').options)o+='<option value="'+opt.value+'">'+opt.textContent+'</option>'
+  return o+`<option value="*">any pair</option>`;
+}
+function or3(a){ return a.includes('MET')?'MET': a.every(x=>x==='NOT')?'NOT':'UNK'; }
+function and3(a){ return a.includes('NOT')?'NOT': a.every(x=>x==='MET')?'MET':'UNK'; }
+function evalCond(c,n){
+  const sp=snap(c.w,n);
+  let list;
+  if(c.scope==='G') list=[GROUP];
+  else if(c.scope==='*') list=PAIRS;
+  else if(c.scope.endsWith('-*')){ const i=parseInt(c.scope); list=L.map((_,i)=>i).filter(j=>j!==i).map(j=>[i,j]); }
+  else list=[c.scope.split('-').map(Number)];
+  if(!list.length||list.some(g=>g.some(i=>!sp.pools[i])))return {r:"UNK",why:"Outside current selection"};
+  const ms=list.map(idx=>measure(sp,idx,c.sig));
+  const rs=list.map(ids=>decide(ids,c.w,n,c.sig,c.op,c.k).r);
+  const r = list.length===1?rs[0]:or3(rs);
+  let why;
+  if(list.length===1){
+    const m=ms[0];
+    why = `${m.idx.map(i=>L[i]).join(c.scope==='G'?'·':'–')}: ${fmt(m)}${m.exact?' (exact*)':''}`;
+    if(r==='UNK'&&m.idx.some(i=>!sp.pools[i].cov)) why+=` — ${m.idx.map(i=>poolWhy(sp,i)).filter(Boolean).join('; ')}`;
+  } else {
+    const hit=ms.find((m,x)=>rs[x]==='MET');
+    why = hit? `met by ${hit.idx.map(i=>L[i]).join('–')}: ${fmt(hit)}` : `${rs.filter(x=>x==='UNK').length} pair(s) unresolved, ${rs.filter(x=>x==='NOT').length} not met`;
+  }
+  return {r,why};
+}
+const BADGE={MET:'<span class="badge b-met">✓ Met</span>',NOT:'<span class="badge b-not">✕ Not met</span>',UNK:'<span class="badge b-unk">? Unresolved</span>'};
+function renderMonitor(){
+  const n=S.n;
+  const box=$('conds'); box.innerHTML='';
+  const results=S.conds.map((c,ix)=>{
+    const ev=evalCond(c,n);
+    const d=document.createElement('div'); d.className='cond';
+    d.innerHTML=`<b class="num">#${ix+1}</b>
+      <select aria-label="Condition ${ix+1} window" data-f="w">${choices}${windows.includes(c.w)?'':'<option value="'+c.w+'">'+duration(c.w)+'</option>'}</select>
+      <select aria-label="Condition ${ix+1} scope" data-f="scope">${scopeOpts()}</select>
+      <select aria-label="Condition ${ix+1} signal" data-f="sig"><option value="a">shared addresses</option><option value="h">shared transactions</option></select>
+      <select aria-label="Condition ${ix+1} operator" data-f="op"><option value=">=">≥</option><option value="<=">≤</option><option value="=">=</option></select>
+      <input type="number" min="0" step="1" aria-label="Condition ${ix+1} threshold" data-f="k" value="${c.k??''}">
+      <div class="res">${BADGE[ev.r]} <div class="why">${esc(ev.why)}</div></div>
+      <button class="copy" aria-label="Remove condition ${ix+1}" data-rm="${ix}">✕</button>`;
+    box.appendChild(d);
+    d.querySelector('[data-f=w]').value=c.w; d.querySelector('[data-f=scope]').value=c.scope;
+    d.querySelector('[data-f=sig]').value=c.sig; d.querySelector('[data-f=op]').value=c.op;
+    d.querySelectorAll('[data-f]').forEach(el=>el.onchange=()=>{const f=el.dataset.f; c[f]= f==='w'?+el.value: f==='k'?(el.value===''?null:el.valueAsNumber):el.value; render(); document.querySelector(`[aria-label="Condition ${ix+1} ${ {w:'window',scope:'scope',sig:'signal',op:'operator',k:'threshold'}[f]}"]`)?.focus();});
+    d.querySelector('[data-rm]').onclick=()=>{S.conds.splice(ix,1); render(); $('addc').focus();};
+    return ev.r;
+  });
+  const all = S.conds.some(c=>!Number.isSafeInteger(c.k)||c.k<0)?'UNK':results.length? (S.logic==='ALL'?and3(results):or3(results)) : 'UNK';
+  const label={MET:'Met',NOT:'Not met',UNK:'Unresolved'}[all];
+  $('overall').innerHTML = `<p style="margin:0 0 6px">${BADGE[all]} <b>${esc($('mname').value)}</b> · ${S.logic} of ${results.length} · N=${n}</p>
+    <p class="why" style="margin:0">${all==='MET'?'Alert criteria met.':all==='NOT'?'Alert criteria not met.':'Insufficient data or incomplete rule.'}</p>`;
+  $('tgbox').innerHTML = all==='MET'
+    ? `<div class="tg"><div class="from">YoYoY · Preview</div>
+        <div>🔔 <b>${esc($('mname').value)}</b> · ${results.filter(r=>r==='MET').length}/${results.length} conditions met</div>
+        <div class="num" style="margin-top:4px">${S.conds.map((c,i)=>`#${i+1} ✓`).filter((_,i)=>results[i]==='MET').join('  ')}</div>
+        <div class="note" style="margin-top:4px">Sample ending END_HERE · N=${n}</div>
+        <div style="margin-top:6px"><a href="#ev">View details →</a></div></div>
+       <p class="note">Preview only. No message sent.</p>`
+    : `<p style="margin:0"><b>No alert.</b> <span class="why">${label} · Only confirmed matches qualify.</span></p>`;
+}
+function renderSaved(){
+  const list=JSON.parse(store3.getItem('yoyoy.monitors.v3')||'[]');
+  $('saved').innerHTML = list.length? list.map((m,ix)=>{
+    const rs=m.conds.map(c=>evalCond(c,m.n).r); const r=!rs.length?'UNK':m.logic==='ALL'?and3(rs):or3(rs);
+    return `<li><b>${esc(m.name)}</b> <span class="note">${m.logic} · ${m.conds.length} conditions · N=${m.n}</span> ${BADGE[r]} <button class="btn sm" data-load="${ix}">Load</button> <button class="btn sm" data-del="${ix}">Delete</button></li>`;}).join('')
+    : '<li class="note">None yet.</li>';
+  $('saved').querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{const m=list[+b.dataset.load]; S.conds=JSON.parse(JSON.stringify(m.conds)); S.logic=m.logic; S.n=m.n; $('mname').value=m.name; render();});
+  $('saved').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{list.splice(+b.dataset.del,1); store3.setItem('yoyoy.monitors.v3',JSON.stringify(list)); renderSaved();});
+}
+
+/* events */
+$('planFree').onclick=()=>{S.plan='free'; render();};
+$('planPro').onclick=()=>{S.plan='pro'; render(); renderSaved();};
+$('goPro').onclick=()=>{S.plan='pro'; render(); renderSaved(); $('ev').focus();};
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{S.w=+b.dataset.w; render();});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.sig=b.dataset.s; render();});
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.logic=b.dataset.l; render();});
+$('n').oninput=e=>{S.n=+e.target.value; render();};
+$('mname').oninput=()=>renderMonitor();
+$('addc').onclick=()=>{S.conds.push({w:S.w,scope:'*',sig:S.sig,op:'>=',k:1}); render();};
+$('savem').onclick=()=>{if(!S.conds.length||S.conds.some(c=>!Number.isSafeInteger(c.k)||c.k<0)){alert('Add a valid condition first.');return}const list=JSON.parse(store3.getItem('yoyoy.monitors.v3')||'[]'); list.push({name:$('mname').value||'Monitor',logic:S.logic,n:S.n,conds:JSON.parse(JSON.stringify(S.conds))}); try{store3.setItem('yoyoy.monitors.v3',JSON.stringify(list));}catch(e){} renderSaved(); $('savem').textContent='Saved ✓'; setTimeout(()=>$('savem').textContent='Save monitor',1500);};
+$('dl').onclick=()=>dlBlob(document.getElementById('raw').textContent,'YoYoY-data.json','application/json');
+
+const windows=[.5,1,2,3,5,10,15,60],duration=w=>Math.round(w*60)<60?Math.round(w*60)+'s':Math.floor(w)+'m'+(Math.round(w*60)%60?' '+Math.round(w*60)%60+'s':'')
+const choices=windows.map(w=>'<option value="'+w+'">'+duration(w)+'</option>').join('')
+function optimal(n){
+ const ages=POOLS.map(p=>p.rows[0]?.t>=END?Math.ceil((END-p.rows[Math.min(n,p.rows.length)-1].t)/1000)-1:0).filter(x=>x>0).sort((a,b)=>b-a)
+ return Math.min(3600,ages[4]||ages.at(-1)||120)/60
+}
+let mode='ref'
+function pickMode(v){mode=v;render()}
+function boundsPanel(m){
+ if(!m.proof.length)return ''
+ return '<details class="proof"><summary>Candidate IDs · '+m.proof.length+' IDs in '+m.covered.map(i=>L[i]).join(' ∩ ')+'</summary><div class="evl"><table><thead><tr><th>Candidate</th><th>UTC¹</th><th>Result</th></tr></thead><tbody>'+m.proof.map(p=>'<tr><td><span>'+short(p.id)+'</span></td><td>'+hm(p.t)+'</td><td>'+p.why+'</td></tr>').join('')+'</tbody></table></div><small>¹ Time in first covered pool. Only transaction hashes share a fixed event time.</small></details>'
+}
+function showModel(sp){
+ const idx=$('scope3').value.split('-').map(Number),s=$('field3').value,w=+$('window3').value,k=$('limit3').valueAsNumber,op=$('op3').value
+ const whole=measure(snap(w,sp.n),idx,s),subs=idx.map((v,i)=>idx.filter(x=>x!==v)).reverse(),pairs=subs.map(p=>measure(snap(w,sp.n),p,s))
+ const res=decide(idx,w,sp.n,s,op,k),same=res.r===tri(whole,op,k)
+ const unit=s==='h'?'TX':'addresses',yes=pairs.every(m=>m.v>0)
+ const result=!Number.isSafeInteger(k)||k<0?'Invalid threshold':!same?'Review required':{MET:'Met',NOT:'Not met',UNK:'Unresolved'}[res.r]
+ $('path3').innerHTML='<div class="steps">'+[
+ ['01 / Pair links',pairs.map(m=>m.idx.map(i=>L[i]).join('')+' '+fmt(m)).join(' · '),yes?'All three pairs linked':'Triangle '+(pairs.some(m=>m.hi===0)?'ruled out':'unresolved')],
+ ['02 / Shared '+unit,fmt(whole),whole.proof.length?whole.proof.length+ (whole.proof.length===1?' candidate · ':' candidates · ')+whole.proof.filter(x=>x.why.startsWith('Excluded')).length+' excluded':whole.exact?'Exact count*':'Incomplete coverage'],
+ ['03 / Condition',result,Number.isSafeInteger(k)&&k>=0?'Shared '+unit+' '+esc(op)+' '+k:'Enter a non-negative integer'],
+ ['04 / Rows checked',res.read+' / '+idx.reduce((n,i)=>n+Math.min(sp.n,POOLS[i].rows.length),0),'Count: '+fmt(res.m)+' at decision']
+ ].map(([a,b,c])=>'<div><small>'+a+'</small><b>'+b+'</b><span>'+c+'</span></div>').join('')+'</div>'+boundsPanel(whole)+'<div class="note">Test · '+duration(w)+' · N='+sp.n+' · Rows checked in batches of 30 per pool after download.</div>'
+}
+function demo3(){S.plan='pro';S.n=300;S.sig='h';S.sel={type:'g'};mode='5';$('scope3').value='3-4-5';$('field3').value='h';$('window3').value=5;$('limit3').value=4;$('op3').value='>=';render();$('lab3').scrollIntoView({block:'center'})}
+function configure3(){
+ let triples=[]
+ for(let [i,j] of PAIRS)for(let k=j+1;k<6;k++)triples.push([i,j,k])
+ $('scope3').innerHTML=triples.map(a=>'<option value="'+a.join('-')+'">'+a.map(i=>L[i]).join(' ∩ ')+'</option>').join('')
+ $('scope3').value='3-4-5';$('window3').innerHTML=choices;$('window3').value=5
+ $('lab3').oninput=()=>showModel(snap(S.w,S.n))
+ $('inspect3').onclick=()=>{S.sel={type:'g',ids:$('scope3').value.split('-').map(Number)};S.sig=$('field3').value;mode=$('window3').value;render();$('ev').focus()}
+ $('rule3').onclick=()=>{const k=$('limit3').valueAsNumber;if(!Number.isSafeInteger(k)||k<0)return
+ S.conds.push({w:+$('window3').value,scope:$('scope3').value,sig:$('field3').value,op:$('op3').value,k});render();$('monh').scrollIntoView()}
+ $('windowMain').innerHTML='<option value="auto">Auto · coverage</option><option value="ref">Fixed · 2m</option>'+choices
+ $('windowMain').onchange=e=>pickMode(e.target.value)
+}
+function telegram3(){$('freeTG').showModal()}
+configure3();
+/* restore state from URL */
+(()=>{const q=new URLSearchParams(location.hash.slice(1));
+  if(q.get('plan')==='pro')S.plan='pro';
+  if(['auto','ref',...windows.map(String)].includes(q.get('w')))mode=q.get('w');
+  const n=+q.get('n'); if(n>=30&&n<=300&&n%30===0)S.n=n;
+  if(['a','h'].includes(q.get('s')))S.sig=q.get('s');
+  const sel=q.get('sel'); if(sel==='G')S.sel={type:'g'}; else if(sel&&/^\d-\d$/.test(sel)){const[i,j]=sel.split('-').map(Number); if(i<j&&j<6)S.sel={type:'pair',i,j};}
+})();
+render(); renderSaved();
+</script>
+<script>setInterval(()=>{if(Date.now()-END>4800000)document.getElementById('meta').textContent=document.getElementById('meta').textContent.replace('HOURLY','STALE')},30000)</script><script>
+$('group15').onclick=()=>{const d=$('result4').closest('details');d.open=true;d.scrollIntoView({block:'center'})}
+$('test15').onclick=()=>{bench32();$('score32').closest('section').scrollIntoView({block:'center'})}
+$('card15').onclick=async()=>{
+ const c=document.createElement('canvas');c.width=1350;c.height=760
+ const ctx=c.getContext('2d')
+ ctx.fillStyle='#091218';ctx.fillRect(0,0,1350,760)
+ const ink=(t,x,y,size,color='#e9f3fa',width=1220)=>{
+ ctx.fillStyle=color;ctx.font='600 '+size+'px system-ui';ctx.fillText(t,x,y,width)}
+ const mint='#57e7c5',soft='#a9bfcc'
+ ink('YoYoY   /   SOLANA',62,84,35,mint)
+ ink(isReplay?'ARCHIVE   /   13 DEC 2026':'HOURLY SNAPSHOT',900,80,25,soft,380)
+ const content=$('story4').querySelector('strong').innerText
+ const stats=[...$('story4').querySelectorAll('span')].map(e=>e.innerText)
+ const period=$('period4').innerText
+ const svg=$('rings').querySelector('[aria-pressed=true] svg').cloneNode(true)
+ svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','350');svg.setAttribute('height','350')
+ const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML);await img.decode()
+ ctx.drawImage(img,52,150,350,350)
+ ink(content.split(' · ')[0],455,207,60,'#fff',820)
+ let line='',y=286
+ for(const word of content.split(' · ').slice(1).join(' ').split(' ')){
+ if((line+word).length>34){ink(line,455,y,39,'#e9f3fa',820);line='';y+=53}line+=word+' '}
+ ink(line,455,y,39,'#e9f3fa',820)
+ ink(period,455,492,25,mint,835)
+ ink(stats.join('   /   '),62,573,25,soft)
+ ink('Paired volume counts trades in hashes with buys and sells in this pool. Intent is unknown.',62,638,23,soft)
+ ink('GeckoTerminal by CoinGecko   •   '+new Date(END).toISOString()+'   •   yoyoy.beta.ge',62,711,24,mint)
+ const link=document.createElement('a');link.href=c.toDataURL();link.download='YoYoY-Solana.png';link.click()
+}
+</script></body>
+</html>
