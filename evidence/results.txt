@@ -1,0 +1,18 @@
+Exact extrema through 9 trades: 916 summary tuples
+Reconstructed nonempty 120s windows Counter({(20, 'yes'): 38, (33, 'yes'): 38, (50, 'yes'): 38, (75, 'yes'): 35, (90, 'yes'): 35, (90, 'no'): 13, (20, 'detail'): 11, (75, 'no'): 11, (33, 'detail'): 9, (50, 'no'): 6, (50, 'detail'): 5, (75, 'detail'): 3, (33, 'no'): 2, (90, 'detail'): 1})
+48 1 48 both sides 36 dual wallets 232
+50 Counter({'yes': 22, 'detail': 14, 'no': 12})
+75 Counter({'no': 18, 'detail': 17, 'yes': 13})
+90 Counter({'no': 33, 'yes': 12, 'detail': 3})
+48 10 26 both sides 26 dual wallets 220
+50 Counter({'detail': 12, 'no': 11, 'yes': 3})
+75 Counter({'detail': 14, 'no': 12})
+90 Counter({'no': 23, 'detail': 3})
+90 1 90 both sides 74 dual wallets 1083
+50 Counter({'yes': 31, 'detail': 30, 'no': 29})
+75 Counter({'no': 41, 'detail': 30, 'yes': 19})
+90 Counter({'no': 63, 'yes': 18, 'detail': 9})
+90 10 54 both sides 53 dual wallets 1053
+50 Counter({'detail': 27, 'no': 24, 'yes': 3})
+75 Counter({'no': 28, 'detail': 26})
+90 Counter({'no': 45, 'detail': 9})

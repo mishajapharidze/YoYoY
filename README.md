@@ -1,6 +1,8 @@
 # YoYoY · Solana pool fingerprints
 
-[Open the six-pool replay](https://yoyoy.beta.ge/demo.html) · [Live dashboard](https://yoyoy.beta.ge/) · [Telegram](https://t.me/YoYoY_HMF) · Long Tail / Analytics, Data & Media
+[**Try HMF Lab · 48 pools**](https://yoyoy.beta.ge/lab.html) · [Watch the demo](https://youtu.be/ZgkZl61p4qM) · [Open the six-pool replay](https://yoyoy.beta.ge/demo.html) · [Live dashboard](https://yoyoy.beta.ge/) · [Telegram](https://t.me/YoYoY_HMF) · Long Tail / Analytics, Data & Media
+
+**How much data is enough?** In HMF Lab, move the wallet threshold from 50% to 90%. Five summary counts settle 34 of 48 cases at 50% and 45 at 90%. The remaining pools need more detail. The lab uses archived Solana snapshots. Request counts are estimates for this question only. [Reproduce the experiment offline](evidence/README.md).
 
 **What does trading volume hide?** In a two-minute sample of TENEO, 96.8% of observed USD volume came from transactions with both buys and sells in the same pool. The trades reveal the pattern. Intent remains unknown.
 
